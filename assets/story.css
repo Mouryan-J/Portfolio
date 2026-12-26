@@ -1,0 +1,29 @@
+/* "How an AI engineer works". Uses the site's colour variables. */
+.story{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none;display:none;overflow:hidden}
+.streaming .story{display:block}.streaming .story-small{display:none}
+.story svg{position:absolute;left:0;top:0}
+.stream{fill:none;stroke:url(#sg);stroke-width:1.5;opacity:.4}
+.scene>*{position:absolute;left:calc(var(--x) + 20px);width:var(--w)}
+.scene h2{font-size:1.02rem;text-align:left;margin:0;letter-spacing:-.01em;opacity:.8}
+.scene .q,.scene .a{font-size:.92rem;line-height:1.35;opacity:.55;transition:opacity .8s}
+.scene .node{pointer-events:auto;background:none;border:0;text-align:left;padding:0;line-height:1.35;cursor:pointer;opacity:.5;transition:opacity .8s}
+.scene .node b{display:block;font:600 1rem/26px Display,system-ui,sans-serif}
+.scene .line{display:block;font-size:.84rem;line-height:1.3;visibility:hidden}
+.scene .node::before,.scene .q::before,.scene .a::before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1.5px solid var(--p)}
+.scene .q::before{border-color:var(--o)}
+.scene .lit{opacity:.85}.scene .node.open,.scene .node:focus-visible{opacity:1}
+.scene .node.open .line,.scene .node.lit .line{visibility:visible}
+.scene .dot{left:calc(var(--x) - 5px);top:-5px;width:10px;height:10px;border-radius:50%;background:var(--o);box-shadow:0 0 12px 4px color-mix(in srgb,var(--o) 45%,transparent)}
+.scene .pause{left:auto;right:28px;pointer-events:auto;width:auto;background:none;border:1px solid var(--line);border-radius:99px;padding:.2rem .8rem;font-size:.85rem;color:var(--muted);cursor:pointer}
+:root[data-theme=light] .scene .node:not(.lit):not(.open),:root[data-theme=light] .scene .q:not(.lit),:root[data-theme=light] .scene .a:not(.lit){opacity:.65}
+.story-small{text-align:center;padding-block:2.5rem!important}
+.story-small h2{font-size:1.25rem;margin-bottom:.6rem}
+.story-small .q,.story-small .a{color:var(--muted)}
+.story-small .row{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.4rem;margin:.8rem 0}
+.story-small .node{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:.45rem 1rem;cursor:pointer}
+.story-small .node.open{border-color:var(--p)}
+.story-small .node:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:1.4rem;border-top:1px solid var(--p)}
+.story-small .explain{min-height:3.2em;max-width:34rem;margin-inline:auto}
+@media (max-width:520px){.story-small .row{flex-direction:column;align-items:center;gap:1rem}.story-small .node:not(:last-child)::after{left:50%;top:100%;width:0;height:1rem;border-top:0;border-left:1px solid var(--p)}}
+@media (prefers-reduced-motion:reduce){.scene .dot,.scene .pause{left:auto;right:28px;display:none}.scene>*{opacity:.85!important}.scene .line{visibility:visible}}
+@media print{.story{display:none!important}}
